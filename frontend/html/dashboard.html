@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <meta name="description" content="Your dashboard after successful authentication.">
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+
+<body>
+    <div class="dashboard-wrapper">
+        <!-- Header -->
+        <div class="dashboard-header">
+            <h1>Welcome!</h1>
+            <div class="user-info">
+                <div class="user-avatar">👤</div>
+                <div class="user-details">
+                    <span class="user-name" id="dashboard-username">Authenticated User</span>
+                    <span class="user-status">Active now</span>
+                </div>
+                <a href="login.html" class="logout-btn">Sign Out</a>
+            </div>
+        </div>
+
+        <!-- Main Content Grid -->
+        <div class="dashboard-grid">
+            <!-- Welcome Card -->
+            <div class="card welcome-card" style="grid-column: 1 / -1;">
+                <div class="card-header">
+                    
+                    <div>
+                        <h2 class="card-title">Learning Project Complete</h2>
+                        <p class="card-subtitle">Full-stack authentication system</p>
+                    </div>
+                </div>
+                <p class="welcome-text">
+                    Successfully logged in! This project demonstrates a complete authentication system with
+                    frontend form validation, backend API routes, and MySQL database integration.
+                </p>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="card">
+                <div class="card-header">
+                    
+                    <div>
+                        <h3 class="card-title">Authentication Status</h3>
+                        <p class="card-subtitle">System Overview</p>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <div class="stat-value">Active</div>
+                    <p class="stat-label">You are successfully authenticated</p>
+                    <div class="stat-change positive">Session: Verified</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                   
+                    <div>
+                        <h3 class="card-title">Tech Stack Used</h3>
+                        <p class="card-subtitle">Project Technologies</p>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <ul class="features-list">
+                        <li><span class="feature-check">✓</span> Frontend: HTML, CSS, JavaScript</li>
+                        <li><span class="feature-check">✓</span> Backend: Node.js, Express</li>
+                        <li><span class="feature-check">✓</span> Database: MySQL</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                  
+                    <div>
+                        <h3 class="card-title">Project Features</h3>
+                        <p class="card-subtitle">What I Built</p>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <ul class="features-list">
+                        <li><span class="feature-check">✓</span> User Registration Form</li>
+                        <li><span class="feature-check">✓</span> Login Authentication</li>
+                        <li><span class="feature-check">✓</span> Secure Database Storage</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    
+                    <div>
+                        <h3 class="card-title">Learning Outcomes</h3>
+                        <p class="card-subtitle">Skills Gained</p>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <ul class="features-list">
+                        <li><span class="feature-check">✓</span> Form Validation & Error Handling</li>
+                        <li><span class="feature-check">✓</span> RESTful API Design</li>
+                        <li><span class="feature-check">✓</span> Database Queries & Management</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="dashboard-footer">
+            <p>Congratulations on completing this full-stack project!</p>
+            <p style="margin-top: 16px; font-size: 12px; opacity: 0.7;">
+                © 2026 Learning Project | <a href="mailto:steven.kasimagwa@studmc.kiu.ac.ug">Contact me</a>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Load and display the logged-in user's name from localStorage
+        document.addEventListener('DOMContentLoaded', function () {
+            // Try fullName first (from signup), then email (from login), fallback to generic
+            const fullName = localStorage.getItem('fullName');
+            const email = localStorage.getItem('email');
+            const displayName = fullName || email || "Authenticated User";
+
+            const userNameElem = document.getElementById('dashboard-username');
+            if (userNameElem) {
+                userNameElem.textContent = displayName;
+            }
+        });
+    </script>
+</body>
+
+</html>
